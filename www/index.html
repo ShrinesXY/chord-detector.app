@@ -4,98 +4,216 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chord Detector</title>
+<title>ChordSense — Play It. Detect It. Learn It.</title>
 <style>
-:root{--bg:#F3F1EA;--card:#FCFBF8;--ink:#1D1C1A;--muted:#6B6860;--line:#E2DFD5;--clay:#C85A32;--clay-hover:#B54E28;--clay-soft:#F6E2DA;--on-clay:#FFF;--sunk:#EAE7DD;--shadow:0 8px 24px -8px rgba(29,28,26,.06);color-scheme:light;
+:root{--bg:#F3F1EA;--bg-grad:none;--card:#FCFBF8;--ink:#1D1C1A;--muted:#6B6860;--line:#E2DFD5;--clay:#C85A32;--clay-hover:#B54E28;--clay-soft:#F6E2DA;--on-clay:#FFF;--sunk:#EAE7DD;--shadow:0 8px 24px -8px rgba(29,28,26,.06);--glass-blur:0px;--glass-border:transparent;--glass-highlight:none;color-scheme:light;
 --serif:"Newsreader","Iowan Old Style",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181716;--card:#232220;--ink:#F4F2EC;--muted:#9E9B92;--line:#35332F;--clay:#E3825F;--clay-hover:#EC9373;--clay-soft:#3B2B25;--on-clay:#181716;--sunk:#1D1C1A;--shadow:0 8px 24px -8px rgba(0,0,0,.35);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#181716;--card:#232220;--ink:#F4F2EC;--muted:#9E9B92;--line:#35332F;--clay:#E3825F;--clay-hover:#EC9373;--clay-soft:#3B2B25;--on-clay:#181716;--sunk:#1D1C1A;--shadow:0 8px 24px -8px rgba(0,0,0,.35);color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#181716;--card:#232220;--ink:#F4F2EC;--muted:#9E9B92;--line:#35332F;--clay:#E3825F;--clay-hover:#EC9373;--clay-soft:#3B2B25;--on-clay:#181716;--sunk:#1D1C1A;--shadow:0 8px 24px -8px rgba(0,0,0,.35);color-scheme:dark}}
+
+/* Tema Klasik Gelap */
+:root[data-theme="dark"]{--bg:#181716;--bg-grad:none;--card:#232220;--ink:#F4F2EC;--muted:#9E9B92;--line:#35332F;--clay:#E3825F;--clay-hover:#EC9373;--clay-soft:#3B2B25;--on-clay:#181716;--sunk:#1D1C1A;--shadow:0 8px 24px -8px rgba(0,0,0,.35);color-scheme:dark}
+
+/* Tema iPhone Light (iOS System Light + Blue Accent) */
+:root[data-theme="iphone-light"]{
+ --bg:#F2F2F7;
+ --bg-grad:radial-gradient(circle at 12% 10%, rgba(0,122,255,0.14), transparent 42%), radial-gradient(circle at 88% 18%, rgba(88,86,214,0.12), transparent 45%), radial-gradient(circle at 50% 90%, rgba(52,199,89,0.1), transparent 50%);
+ --card:#FFFFFF;--ink:#000000;--muted:#6C6C70;--line:rgba(60,60,67,0.14);
+ --clay:#007AFF;--clay-hover:#0062CC;--clay-soft:rgba(0,122,255,0.12);--on-clay:#FFFFFF;
+ --sunk:rgba(118,118,128,0.12);--shadow:0 10px 30px -6px rgba(0,0,0,0.08);
+ --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;
+ --serif:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;
+ color-scheme:light;
+}
+
+/* Tema iPhone Dark (iOS System Dark + iOS Blue Accent) */
+:root[data-theme="iphone-dark"]{
+ --bg:#000000;
+ --bg-grad:radial-gradient(circle at 15% 12%, rgba(10,132,255,0.22), transparent 45%), radial-gradient(circle at 85% 22%, rgba(94,92,230,0.2), transparent 48%), radial-gradient(circle at 45% 88%, rgba(48,209,88,0.12), transparent 50%);
+ --card:#1C1C1E;--ink:#FFFFFF;--muted:#98989D;--line:rgba(255,255,255,0.14);
+ --clay:#0A84FF;--clay-hover:#409CFF;--clay-soft:rgba(10,132,255,0.2);--on-clay:#FFFFFF;
+ --sunk:rgba(118,118,128,0.24);--shadow:0 12px 32px -6px rgba(0,0,0,0.55);
+ --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;
+ --serif:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;
+ color-scheme:dark;
+}
+
+/* Mode Efek Liquid Glass (iOS 26 / VisionOS Translucency + Specular Rim) */
+:root[data-liquid="true"]{
+ --glass-blur:26px;
+ --shadow:0 14px 36px -8px rgba(0,0,0,0.16), inset 0 1px 0 0 rgba(255,255,255,0.45);
+}
+:root[data-liquid="true"]:not([data-theme="dark"]):not([data-theme="iphone-dark"]){
+ --card:rgba(255,255,255,0.58);
+ --sunk:rgba(255,255,255,0.42);
+ --line:rgba(255,255,255,0.65);
+ --bg-grad:radial-gradient(circle at 10% 15%, rgba(0,122,255,0.22), transparent 42%), radial-gradient(circle at 88% 12%, rgba(175,82,222,0.18), transparent 45%), radial-gradient(circle at 75% 85%, rgba(52,199,89,0.16), transparent 48%), radial-gradient(circle at 20% 85%, rgba(255,149,0,0.14), transparent 45%);
+}
+:root[data-liquid="true"][data-theme="dark"],
+:root[data-liquid="true"][data-theme="iphone-dark"]{
+ --card:rgba(36,36,40,0.52);
+ --sunk:rgba(255,255,255,0.08);
+ --line:rgba(255,255,255,0.18);
+ --shadow:0 16px 40px -8px rgba(0,0,0,0.65), inset 0 1px 0 0 rgba(255,255,255,0.22);
+ --bg-grad:radial-gradient(circle at 12% 14%, rgba(10,132,255,0.32), transparent 44%), radial-gradient(circle at 88% 18%, rgba(191,90,242,0.26), transparent 46%), radial-gradient(circle at 50% 90%, rgba(48,209,88,0.18), transparent 50%);
+}
+
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.45;-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100vh;background-color:var(--bg);background-image:var(--bg-grad);background-attachment:fixed;color:var(--ink);font-family:var(--sans);line-height:1.45;-webkit-font-smoothing:antialiased;transition:background-color .3s,color .25s}
 .wrap{max-width:1060px;margin:0 auto;padding:16px 20px 32px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.2px}
-.brand svg{color:var(--clay)}
-.head-sub{color:var(--muted);font-size:13px;display:none}
-@media(min-width:640px){.head-sub{display:block}}
-.icon-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .15s}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.brand-group{display:flex;flex-direction:column;gap:1px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.3px;line-height:1.15}
+.brand svg{color:var(--clay);flex-shrink:0}
+.tagline{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.2px;padding-left:33px}
+.icon-btn{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .15s}
 .icon-btn:hover{border-color:var(--clay);transform:translateY(-1px)}
 :focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+/* Navigasi Tab Utama */
+.nav-tabs{display:inline-flex;background:var(--sunk);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));padding:4px;border-radius:999px;border:1px solid var(--line);gap:4px;flex-wrap:wrap}
+.tab-btn{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer;transition:all .2s}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.view-panel.hidden{display:none}
+/* Pustaka Kunci Gitar */
+.lib-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.filter-pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill-btn{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));color:var(--muted);font:inherit;font-size:12px;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer;transition:all .15s}
+.pill-btn:hover{border-color:var(--clay);color:var(--ink)}
+.pill-btn.active{background:var(--clay);border-color:var(--clay);color:var(--on-clay)}
+.chord-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
+.chord-card{background:var(--card);backdrop-filter:blur(var(--glass-blur)) saturate(160%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(160%);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:var(--shadow);transition:transform .18s,border-color .2s}
+.chord-card:hover{transform:translateY(-2px);border-color:var(--clay)}
+.chord-card-top{width:100%;display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.chord-title{font-family:var(--serif);font-size:24px;font-weight:700;line-height:1}
+.chord-type{font-size:11px;color:var(--muted)}
+.chord-diag{width:100%;background:var(--sunk);border-radius:14px;padding:8px 4px;display:grid;place-items:center}
+.chord-diag svg{width:118px;height:auto}
+.chord-notes{font-size:11px;color:var(--muted);margin:8px 0 10px}
+.play-btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);font:inherit;font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;transition:all .15s}
+.play-btn:hover{background:var(--clay);border-color:var(--clay);color:var(--on-clay)}
+.play-btn.playing{background:var(--clay);border-color:var(--clay);color:var(--on-clay)}
+
+/* Pengaturan UI & Tema */
+.settings-wrap{max-width:680px;margin:0 auto;display:grid;gap:16px}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:8px}
+.theme-opt{border:1.5px solid var(--line);background:var(--sunk);border-radius:18px;padding:12px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;transition:all .2s;display:flex;flex-direction:column;gap:8px}
+.theme-opt:hover{border-color:var(--clay);transform:translateY(-1px)}
+.theme-opt.active{border-color:var(--clay);background:var(--clay-soft);box-shadow:0 4px 14px -4px rgba(0,0,0,.12)}
+.swatch{height:44px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;border:1px solid rgba(128,128,128,.2)}
+.swatch-dot{width:16px;height:16px;border-radius:50%}
+.theme-name{font-weight:700;font-size:13px}
+.theme-desc{font-size:11px;color:var(--muted)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0}
+.ios-switch{position:relative;width:50px;height:30px;flex-shrink:0}
+.ios-switch input{opacity:0;width:0;height:0}
+.ios-slider{position:absolute;inset:0;background:var(--sunk);border:1px solid var(--line);border-radius:999px;cursor:pointer;transition:.25s}
+.ios-slider:before{content:"";position:absolute;height:24px;width:24px;left:2px;bottom:2px;background:#fff;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.22);transition:.25s cubic-bezier(.34,1.56,.64,1)}
+.ios-switch input:checked + .ios-slider{background:var(--clay);border-color:var(--clay)}
+.ios-switch input:checked + .ios-slider:before{transform:translateX(20px)}
+
+/* Bagian Tentang ChordSense & Tautan WhatsApp */
+.about-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sunk);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--ink);font:inherit;cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.about-trigger:hover{border-color:var(--clay)}
+.about-trigger .chev{transition:transform .25s ease;color:var(--muted);flex-shrink:0}
+.about-trigger[aria-expanded="true"] .chev{transform:rotate(180deg);color:var(--clay)}
+.about-panel{margin-top:12px;padding:16px;border-radius:16px;background:var(--sunk);border:1px solid var(--line);display:grid;gap:14px;animation:fadeSlide .25s ease-out}
+.about-panel.hidden{display:none}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.info-tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.info-tile-label{font-size:11px;color:var(--muted);margin-bottom:2px}
+.info-tile-val{font-size:13px;font-weight:700;color:var(--ink)}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:12px 18px;border-radius:999px;background:#25D366;color:#FFFFFF;font:inherit;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px -4px rgba(37,211,102,.45);transition:filter .2s,transform .15s}
+.wa-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.wa-btn:active{transform:translateY(0)}
+
 .dashboard{display:grid;gap:16px;align-items:start}
-@media(min-width:860px){.dashboard{grid-template-columns:360px 1fr}}
-.side-col,.main-col{display:grid;gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow);transition:border-color .3s,box-shadow .3s}
-.hero{text-align:center;padding:24px 18px 22px;position:relative;overflow:hidden}
-.hero.live{border-color:var(--clay);box-shadow:0 12px 32px -10px var(--clay-soft)}
-.status-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--sunk);color:var(--muted);font-size:12px;font-weight:500}
-.live .status-pill{background:var(--clay-soft);color:var(--ink)}
+@media(min-width:860px){
+ .dashboard{grid-template-columns:360px 1fr}
+ .side-col{display:grid;gap:16px}
+ .main-col{display:grid;gap:16px}
+}
+@media(max-width:859px){
+ .side-col,.main-col{display:grid;gap:14px}
+}
+.card{background:var(--card);backdrop-filter:blur(var(--glass-blur)) saturate(165%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(165%);border:1px solid var(--line);border-radius:22px;padding:18px 20px;box-shadow:var(--shadow);transition:border-color .25s,box-shadow .25s,background .3s}
+.hero{text-align:center;padding:24px 18px 20px;position:relative;overflow:hidden}
+.hero.live{border-color:color-mix(in srgb,var(--clay) 45%,var(--line))}
+.status-pill{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:500;background:var(--sunk);padding:5px 12px;border-radius:999px;border:1px solid var(--line)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);opacity:.6}
 .live .dot{background:var(--clay);opacity:1;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px var(--clay-soft)}}
-#chord{font-family:var(--serif);font-weight:500;font-size:clamp(72px,14vw,112px);line-height:1;letter-spacing:-3px;margin:14px 0 6px;color:var(--ink);transition:color .3s,opacity .3s}
-#chord.idle{color:var(--muted);opacity:.45}
+#chord{font-family:var(--serif);font-weight:700;font-size:clamp(76px,14vw,118px);line-height:1;letter-spacing:-3px;margin:14px 0 6px;color:var(--ink);transition:color .3s,opacity .3s}
+#chord.idle{color:var(--muted);opacity:.5}
 #chord.pop{animation:pop .32s cubic-bezier(.22,1,.36,1)}
-@keyframes pop{from{transform:scale(.94) translateY(6px);opacity:.3}to{transform:none;opacity:1}}
-#detail{color:var(--ink);font-weight:500;font-size:14px;min-height:20px}
+@keyframes pop{from{transform:translateY(8px) scale(.96);opacity:.3}to{transform:none;opacity:1}}
+#detail{color:var(--ink);font-size:14px;font-weight:500;min-height:22px}
 #alt{color:var(--muted);font-size:12px;min-height:18px;margin-top:2px}
 .conf-wrap{max-width:220px;margin:12px auto 0}
-.conf{height:4px;background:var(--sunk);border-radius:6px;overflow:hidden}
-#confbar{height:100%;width:0;background:var(--clay);border-radius:6px;transition:width .25s ease-out}
-.actions{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
-button.main{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--clay);color:var(--on-clay);font:inherit;font-size:14px;font-weight:600;padding:11px 20px;border-radius:999px;cursor:pointer;flex:1;min-width:175px;transition:background .2s,transform .15s}
+.conf{height:5px;background:var(--sunk);border-radius:999px;overflow:hidden}
+#confbar{height:100%;width:0;background:var(--clay);border-radius:999px;transition:width .22s ease-out}
+.actions{display:flex;gap:8px;justify-content:center;margin-top:18px}
+button.main{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--clay);color:var(--on-clay);font:inherit;font-size:14px;font-weight:600;padding:11px 20px;border-radius:999px;cursor:pointer;flex:1;box-shadow:0 4px 12px -2px color-mix(in srgb,var(--clay) 45%,transparent);transition:background .2s,transform .15s}
 button.main:hover{background:var(--clay-hover);transform:translateY(-1px)}
 button.main:active{transform:translateY(0)}
-button.main:disabled{opacity:.5;cursor:wait}
-button.ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:500;padding:11px 16px;border-radius:999px;cursor:pointer;transition:border-color .2s,background .2s}
-button.ghost:hover{border-color:var(--clay);background:var(--sunk)}
+button.main:disabled{opacity:.5;cursor:wait;transform:none}
+button.ghost{border:1px solid var(--line);background:var(--sunk);color:var(--ink);font:inherit;font-size:13px;font-weight:500;padding:11px 16px;border-radius:999px;cursor:pointer;transition:border-color .2s,background .2s}
+button.ghost:hover{border-color:var(--clay)}
 .sub-grid{display:grid;gap:16px}
-@media(min-width:580px){.sub-grid{grid-template-columns:1fr 1.2fr}}
+@media(min-width:560px){.sub-grid{grid-template-columns:1fr 1.15fr}}
 .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-h2{font-family:var(--serif);font-weight:500;font-size:17px;margin:0}
-.badge{font-size:11px;color:var(--muted);background:var(--sunk);padding:2px 9px;border-radius:999px}
+h2{font-family:var(--serif);font-weight:700;font-size:16px;margin:0}
+.badge{font-size:11px;color:var(--muted);background:var(--sunk);padding:2px 8px;border-radius:999px}
 .sub{color:var(--muted);font-size:12px}
-#diagram{display:grid;place-items:center;min-height:158px;background:var(--sunk);border-radius:14px;padding:10px;color:var(--ink)}
-#diagram svg{width:132px;height:auto}
-.empty{color:var(--muted);font-size:13px;text-align:center;max-width:22ch}
-.chroma{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;height:132px;align-items:end;background:var(--sunk);padding:12px 8px 8px;border-radius:14px}
+#diagram{display:grid;place-items:center;min-height:152px;color:var(--ink);background:var(--sunk);border-radius:14px;padding:8px}
+#diagram svg{width:128px;height:auto}
+.empty{color:var(--muted);font-size:12px;text-align:center;max-width:22ch;line-height:1.4}
+.chroma{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:126px;align-items:end;padding-top:6px}
 .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;font-size:10px;color:var(--muted)}
-.bar{width:100%;min-height:4px;height:4px;border-radius:5px;background:var(--line);transition:height .12s,background .2s}
+.bar{width:100%;min-height:3px;height:3px;border-radius:4px;background:var(--line);transition:height .12s,background .2s}
 .col.in .bar{background:var(--clay)}
 .col.in{color:var(--ink);font-weight:700}
-canvas{width:100%;height:64px;display:block;border-radius:12px;background:var(--sunk)}
-.meter{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:10px 0 6px}
-.lvl-wrap{position:relative;height:7px;background:var(--sunk);border-radius:8px;overflow:hidden}
-#level{height:100%;width:0;background:var(--clay);transition:width .08s}
-#gate-mark{position:absolute;top:0;bottom:0;width:2.5px;background:var(--ink);opacity:.8;transition:left .1s}
-.row{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-input[type=range]{flex:1;accent-color:var(--clay);cursor:pointer}
-.hist{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;align-items:center}
-.chip{font-family:var(--serif);font-size:17px;font-weight:500;padding:3px 13px;border-radius:999px;background:var(--sunk);border:1px solid var(--line);transition:transform .15s}
+canvas{width:100%;height:64px;display:block;border-radius:10px;background:var(--sunk)}
+.meter{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:8px 0 5px}
+.lvl-wrap{position:relative;height:7px;background:var(--sunk);border-radius:999px;overflow:visible}
+#level{height:100%;width:0;background:var(--clay);border-radius:999px;transition:width .07s}
+#gate-mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);border-radius:2px;pointer-events:none;transition:left .1s}
+.hist{display:flex;flex-wrap:wrap;gap:6px;min-height:32px;align-items:center}
+.chip{font-family:var(--serif);font-size:16px;font-weight:600;padding:3px 11px;border-radius:999px;background:var(--sunk);border:1px solid var(--line)}
 .chip:first-child{background:var(--clay-soft);border-color:var(--clay);color:var(--ink)}
-details{border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px}
-details:first-of-type{border-top:0;margin-top:0;padding-top:0}
-summary{cursor:pointer;font-family:var(--serif);font-size:16px;font-weight:500;user-select:none}
-summary:hover{color:var(--clay)}
-ol{padding-left:18px;margin:8px 0 0;color:var(--muted);font-size:13px}
+.row{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:var(--muted)}
+input[type=range]{flex:1;accent-color:var(--clay);cursor:pointer}
+summary{cursor:pointer;font-family:var(--serif);font-size:15px;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-size:17px;color:var(--muted)}
+details[open] summary::after{content:"−"}
+ol{padding-left:18px;margin:10px 0 0;color:var(--muted);font-size:12px}
 li{margin:4px 0}
 li b{color:var(--ink)}
-.note{margin:8px 0 0;color:var(--muted);font-size:13px}
-.foot{margin:18px 4px 0;color:var(--muted);font-size:11px;text-align:center}
+.foot{margin:16px 2px 0;color:var(--muted);font-size:11px;text-align:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
- <div style="display:flex;align-items:baseline;gap:14px">
-  <div class="brand"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2 7.2 6.2-4-4 6.1 7.3 1.7-7.3 1.7 4 6.1-6.2-4-2 7.2-2-7.2-6.2 4 4-6.1L1.5 12.5l7.3-1.7-4-6.1 6.2 4z"/></svg>Chord Detector</div>
-  <span class="head-sub">Dengarkan gitarmu, baca chord &amp; posisi jarinya langsung</span>
+ <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+  <div class="brand-group">
+   <div class="brand"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2 7.2 6.2-4-4 6.1 7.3 1.7-7.3 1.7 4 6.1-6.2-4-2 7.2-2-7.2-6.2 4 4-6.1L1.5 12.5l7.3-1.7-4-6.1 6.2 4z"/></svg>ChordSense</div>
+   <span class="tagline">Play It. Detect It. Learn It. 🎸</span>
+  </div>
+  <nav class="nav-tabs" aria-label="Mode tampilan">
+   <button class="tab-btn active" data-tab="detector">Detektor Live</button>
+   <button class="tab-btn" data-tab="library">Pustaka Kunci</button>
+   <button class="tab-btn" data-tab="settings">Pengaturan</button>
+  </nav>
  </div>
- <button class="icon-btn" id="theme" aria-label="Ganti tema terang atau gelap" title="Ganti tema"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+ <button class="icon-btn" id="quick-theme" aria-label="Ganti cepat mode terang atau gelap" title="Ganti Terang / Gelap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </header>
 
+<div id="view-detector" class="view-panel">
 <div class="dashboard">
  <!-- Kolom Kiri: Hasil Deteksi Utama & Riwayat -->
  <div class="side-col">
@@ -130,14 +248,14 @@ li b{color:var(--ink)}
    <section class="card">
     <div class="card-head"><h2>Nada terdengar</h2><span class="badge">12 Kromatik</span></div>
     <div class="chroma" id="chroma"></div>
-    <div class="sub" style="margin-top:8px">Batang oranye = nada penyusun chord.</div>
+    <div class="sub" style="margin-top:8px">Batang aksen = nada penyusun chord.</div>
    </section>
   </div>
 
   <section class="card">
    <div class="card-head"><h2>Monitor suara &amp; kalibrasi</h2><span class="badge" id="db">-∞ dB</span></div>
    <canvas id="spec" aria-label="Spektrum suara"></canvas>
-   <div class="meter"><span>Level mikrofon</span><span>Garis hitam = batas noise gate</span></div>
+   <div class="meter"><span>Level mikrofon</span><span>Garis batas = noise gate</span></div>
    <div class="lvl-wrap"><div id="level"></div><div id="gate-mark"></div></div>
    <div class="row"><label for="sens">Ambang suara (Noise Gate)</label><input type="range" id="sens" min="-60" max="-20" value="-42" step="1"><span id="sensv" style="min-width:44px;text-align:right;font-weight:600;color:var(--ink)"></span></div>
   </section>
@@ -147,12 +265,158 @@ li b{color:var(--ink)}
     <ol>
      <li>Tekan <b>Mulai mendengarkan</b>, diam ~0.5 detik agar aplikasi mengukur kebisingan ruangan.</li>
      <li>Dekatkan gitar 20–40 cm ke mikrofon, genjreng sekali dan biarkan senar berdenging.</li>
-     <li>Jika indikator volume masih menembus garis hitam saat diam, geser <b>Ambang suara</b> ke kanan.</li>
+     <li>Jika indikator volume masih menembus garis batas saat diam, geser <b>Ambang suara</b> ke kanan.</li>
     </ol>
    </details>
   </section>
  </div>
 </div>
+</div>
+
+<!-- Tab Pustaka Kunci Gitar Lengkap untuk Pemula -->
+<div id="view-library" class="view-panel hidden">
+ <div class="lib-head">
+  <div>
+   <h2 style="font-size:20px;margin-bottom:2px">Pustaka Kunci Gitar Pemula</h2>
+   <span class="sub">Klik <b>Bunyikan</b> untuk mendengar petikan senar satu per satu agar pas dengan gitarmu. Angka di titik = nomor jari (1: Telunjuk, 2: Tengah, 3: Manis, 4: Kelingking).</span>
+  </div>
+  <div class="filter-pills" id="lib-filters">
+   <button class="pill-btn active" data-cat="all">Semua</button>
+   <button class="pill-btn" data-cat="major">Mayor</button>
+   <button class="pill-btn" data-cat="minor">Minor</button>
+   <button class="pill-btn" data-cat="seventh">7 (Tujuh)</button>
+   <button class="pill-btn" data-cat="sus">Sus &amp; Power</button>
+  </div>
+ </div>
+ <div class="chord-grid" id="chord-library-grid"></div>
+</div>
+
+<!-- Tab Baru: Pengaturan Tema & Efek Liquid Glass -->
+<div id="view-settings" class="view-panel hidden">
+ <div class="settings-wrap">
+  <section class="card">
+   <div class="card-head"><h2>Efek Visual Liquid Glass</h2><span class="badge">iOS Style</span></div>
+   <div class="switch-row">
+    <div>
+     <div style="font-weight:700;font-size:15px">Aktifkan Liquid Glass</div>
+     <div class="sub" style="margin-top:2px">Efek kaca transparan buram (frosted glass) dengan kilau tepi lembut ala antarmuka iPhone modern.</div>
+    </div>
+    <label class="ios-switch" aria-label="Aktifkan Liquid Glass">
+     <input type="checkbox" id="liquid-toggle">
+     <span class="ios-slider"></span>
+    </label>
+   </div>
+  </section>
+
+  <section class="card">
+   <div class="card-head"><h2>Pilih Tema Tampilan</h2><span class="badge">4 Pilihan</span></div>
+   <p class="sub" style="margin:0 0 12px">Pilih nuansa warna yang paling nyaman di matamu saat berlatih gitar.</p>
+   <div class="theme-grid" id="theme-choices">
+    <button type="button" class="theme-opt" data-set-theme="iphone-light">
+     <div class="swatch" style="background:#F2F2F7;color:#000">
+      <span style="font-weight:700;font-size:12px">iOS</span>
+      <span class="swatch-dot" style="background:#007AFF"></span>
+     </div>
+     <div>
+      <div class="theme-name">iPhone Terang</div>
+      <div class="theme-desc">Putih bersih &amp; biru iOS</div>
+     </div>
+    </button>
+
+    <button type="button" class="theme-opt" data-set-theme="iphone-dark">
+     <div class="swatch" style="background:#000000;color:#fff">
+      <span style="font-weight:700;font-size:12px">iOS</span>
+      <span class="swatch-dot" style="background:#0A84FF"></span>
+     </div>
+     <div>
+      <div class="theme-name">iPhone Gelap</div>
+      <div class="theme-desc">OLED hitam pekat &amp; biru</div>
+     </div>
+    </button>
+
+    <button type="button" class="theme-opt" data-set-theme="light">
+     <div class="swatch" style="background:#F3F1EA;color:#1D1C1A">
+      <span style="font-family:Georgia,serif;font-weight:700;font-size:12px">Aa</span>
+      <span class="swatch-dot" style="background:#C85A32"></span>
+     </div>
+     <div>
+      <div class="theme-name">Kertas Hangat</div>
+      <div class="theme-desc">Krem klasik &amp; terakota</div>
+     </div>
+    </button>
+
+    <button type="button" class="theme-opt" data-set-theme="dark">
+     <div class="swatch" style="background:#181716;color:#F4F2EC">
+      <span style="font-family:Georgia,serif;font-weight:700;font-size:12px">Aa</span>
+      <span class="swatch-dot" style="background:#E3825F"></span>
+     </div>
+     <div>
+      <div class="theme-name">Studio Gelap</div>
+      <div class="theme-desc">Abu hangat &amp; aksen senja</div>
+     </div>
+    </button>
+   </div>
+  </section>
+
+  <!-- Bagian Tentang ChordSense & Developer -->
+  <section class="card">
+   <div class="card-head"><h2>Informasi Aplikasi</h2><span class="badge">v1.2</span></div>
+   <button type="button" class="about-trigger" id="about-btn" aria-expanded="false" aria-controls="about-content">
+    <div style="display:flex;align-items:center;gap:12px">
+     <div style="width:38px;height:38px;border-radius:12px;background:var(--clay-soft);color:var(--clay);display:grid;place-items:center;flex-shrink:0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+     </div>
+     <div>
+      <div style="font-weight:700;font-size:15px">Tentang ChordSense</div>
+      <div class="sub">Info developer, teknologi audio &amp; saluran komunitas</div>
+     </div>
+    </div>
+    <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+   </button>
+
+   <div id="about-content" class="about-panel hidden">
+    <div>
+     <div style="font-family:var(--serif);font-size:18px;font-weight:700;margin-bottom:4px">ChordSense — Play It. Detect It. Learn It. 🎸</div>
+     <p class="sub" style="margin:0;line-height:1.55;color:var(--ink)">
+      <b>ChordSense</b> adalah aplikasi asisten latihan gitar berbasis analisis spektrum audio <i>real-time</i> yang membantu gitaris pemula maupun mahir mengenali kunci gitar secara instan, mempelajari posisi jari yang akurat, dan mencocokkan nada petikan langsung dari browser tanpa instalasi rumit.
+     </p>
+    </div>
+
+    <div class="about-grid">
+     <div class="info-tile">
+      <div class="info-tile-label">Developer &amp; Kreator</div>
+      <div class="info-tile-val">ChordSense Dev Team</div>
+     </div>
+     <div class="info-tile">
+      <div class="info-tile-label">Mesin Audio</div>
+      <div class="info-tile-val">Web Audio API + FFT Chromagram</div>
+     </div>
+     <div class="info-tile">
+      <div class="info-tile-label">Fitur Unggulan</div>
+      <div class="info-tile-val">Auto Noise Gate, Pustaka &amp; Synth</div>
+     </div>
+     <div class="info-tile">
+      <div class="info-tile-label">Privasi Mikrofon</div>
+      <div class="info-tile-val">100% Diproses Lokal di Perangkat</div>
+     </div>
+    </div>
+
+    <div style="border-top:1px solid var(--line);padding-top:12px">
+     <div class="sub" style="margin-bottom:8px;text-align:center">Ikuti pembaruan fitur, tips gitar, dan info rilis terbaru lewat saluran resmi kami:</div>
+     <a href="https://whatsapp.com/channel/0029Vb7gR6BIiRotv24Nfs0s" target="_blank" rel="noopener noreferrer" class="wa-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.921-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.253c-.246.693-1.433 1.325-1.988 1.408-.508.076-1.151.108-1.857-.116-.429-.136-.979-.318-1.685-.623-2.967-1.281-4.904-4.268-5.052-4.466-.148-.197-1.207-1.606-1.207-3.064 0-1.458.764-2.175 1.035-2.471.271-.296.592-.37.789-.37.197 0 .395.002.567.01.182.009.426-.069.666.508.247.592.838 2.049.912 2.197.074.148.123.321.025.518-.099.197-.148.321-.296.493-.148.173-.311.386-.444.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.647 2.049 1.132 1.009 2.086 1.322 2.382 1.47.296.148.469.123.641-.074.173-.197.74-.863.937-1.159.197-.296.395-.247.666-.148.271.099 1.726.814 2.022.962.296.148.493.222.567.345.074.124.074.716-.172 1.409z"/></svg>
+      Masuk Saluran WhatsApp ChordSense
+     </a>
+    </div>
+   </div>
+  </section>
+ </div>
+</div>
+
+<p class="foot">ChordSense — Play It. Detect It. Learn It. Hasil adalah perkiraan dari suara yang masuk.</p>
+</div>
+</div>
+
 <p class="foot">Hasil adalah perkiraan dari suara yang masuk. Gitar yang belum distem atau ruangan bising bisa membuat chord salah terbaca.</p>
 </div>
 
@@ -169,16 +433,97 @@ const TYPES=[
 const SHAPES={C:'x32010',D:'xx0232',E:'022100',G:'320003',A:'x02220',F:'133211',Am:'x02210',Dm:'xx0231',Em:'022000',Bm:'x24432',
  A7:'x02020',B7:'x21202',C7:'x32310',D7:'xx0212',E7:'020100',G7:'320001',Cmaj7:'x32000',Fmaj7:'xx3210',Am7:'x02010',Dm7:'xx0211',Em7:'022030',
  Asus2:'x02200',Asus4:'x02230',Dsus2:'xx0230',Dsus4:'xx0233',Esus4:'022200',E5:'022xxx',A5:'x022xx',D5:'xx023x',G5:'355xxx',C5:'x355xx'};
+
+// Data lengkap kunci gitar untuk pemula: bentuk fret, nomor jari (1-4), kategori, dan nada penyusun
+const LIBRARY_CHORDS=[
+ {name:'C',cat:'major',label:'C Mayor',shape:'x32010',fingers:'x32010',notes:'C – E – G'},
+ {name:'D',cat:'major',label:'D Mayor',shape:'xx0232',fingers:'xx0132',notes:'D – F♯ – A'},
+ {name:'E',cat:'major',label:'E Mayor',shape:'022100',fingers:'023100',notes:'E – G♯ – B'},
+ {name:'F',cat:'major',label:'F Mayor (Gantung)',shape:'133211',fingers:'134211',notes:'F – A – C'},
+ {name:'G',cat:'major',label:'G Mayor',shape:'320003',fingers:'210003',notes:'G – B – D'},
+ {name:'A',cat:'major',label:'A Mayor',shape:'x02220',fingers:'x01230',notes:'A – C♯ – E'},
+ {name:'Am',cat:'minor',label:'A Minor',shape:'x02210',fingers:'x02310',notes:'A – C – E'},
+ {name:'Dm',cat:'minor',label:'D Minor',shape:'xx0231',fingers:'xx0231',notes:'D – F – A'},
+ {name:'Em',cat:'minor',label:'E Minor',shape:'022000',fingers:'023000',notes:'E – G – B'},
+ {name:'Bm',cat:'minor',label:'B Minor (Gantung)',shape:'x24432',fingers:'x13421',notes:'B – D – F♯'},
+ {name:'C7',cat:'seventh',label:'C Dominan 7',shape:'x32310',fingers:'x32410',notes:'C – E – G – B♭'},
+ {name:'D7',cat:'seventh',label:'D Dominan 7',shape:'xx0212',fingers:'xx0213',notes:'D – F♯ – A – C'},
+ {name:'E7',cat:'seventh',label:'E Dominan 7',shape:'020100',fingers:'020100',notes:'E – G♯ – B – D'},
+ {name:'G7',cat:'seventh',label:'G Dominan 7',shape:'320001',fingers:'320001',notes:'G – B – D – F'},
+ {name:'A7',cat:'seventh',label:'A Dominan 7',shape:'x02020',fingers:'x02030',notes:'A – C♯ – E – G'},
+ {name:'B7',cat:'seventh',label:'B Dominan 7',shape:'x21202',fingers:'x21304',notes:'B – D♯ – F♯ – A'},
+ {name:'Cmaj7',cat:'seventh',label:'C Major 7',shape:'x32000',fingers:'x32000',notes:'C – E – G – B'},
+ {name:'Fmaj7',cat:'seventh',label:'F Major 7 (Mudah)',shape:'xx3210',fingers:'xx3210',notes:'F – A – C – E'},
+ {name:'Am7',cat:'seventh',label:'A Minor 7',shape:'x02010',fingers:'x02010',notes:'A – C – E – G'},
+ {name:'Dm7',cat:'seventh',label:'D Minor 7',shape:'xx0211',fingers:'xx0211',notes:'D – F – A – C'},
+ {name:'Em7',cat:'seventh',label:'E Minor 7',shape:'022030',fingers:'012030',notes:'E – G – B – D'},
+ {name:'Asus2',cat:'sus',label:'A Suspended 2',shape:'x02200',fingers:'x01200',notes:'A – B – E'},
+ {name:'Asus4',cat:'sus',label:'A Suspended 4',shape:'x02230',fingers:'x01230',notes:'A – D – E'},
+ {name:'Dsus2',cat:'sus',label:'D Suspended 2',shape:'xx0230',fingers:'xx0130',notes:'D – E – A'},
+ {name:'Dsus4',cat:'sus',label:'D Suspended 4',shape:'xx0233',fingers:'xx0123',notes:'D – G – A'},
+ {name:'Esus4',cat:'sus',label:'E Suspended 4',shape:'022200',fingers:'012300',notes:'E – A – B'},
+ {name:'E5',cat:'sus',label:'E Power Chord',shape:'022xxx',fingers:'013xxx',notes:'E – B'},
+ {name:'A5',cat:'sus',label:'A Power Chord',shape:'x022xx',fingers:'x013xx',notes:'A – E'},
+ {name:'G5',cat:'sus',label:'G Power Chord',shape:'355xxx',fingers:'134xxx',notes:'G – D'}
+];
 const $=id=>document.getElementById(id);
 const root=document.documentElement;
 
-// ---- tema
-$('theme').onclick=()=>{
- const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
- root.dataset.theme=dark?'light':'dark';
- try{localStorage.setItem('cd-theme',root.dataset.theme)}catch(e){}
+// ---- Pengaturan Tema & Liquid Glass
+function applyAppearance(themeName,liquidOn){
+ if(themeName)root.dataset.theme=themeName;
+ root.dataset.liquid=liquidOn?'true':'false';
+ $('liquid-toggle').checked=!!liquidOn;
+ document.querySelectorAll('#theme-choices .theme-opt').forEach(btn=>{
+  btn.classList.toggle('active',btn.dataset.setTheme===root.dataset.theme);
+ });
+}
+
+// Inisialisasi tema default (iPhone Terang + Liquid Glass aktif) atau dari memori sesi
+let savedTheme='iphone-light';
+let savedLiquid=true;
+try{
+ const t=localStorage.getItem('cd-theme');
+ const l=localStorage.getItem('cd-liquid');
+ if(t)savedTheme=t;
+ if(l!==null)savedLiquid=l==='true';
+}catch(e){}
+applyAppearance(savedTheme,savedLiquid);
+
+document.querySelectorAll('#theme-choices .theme-opt').forEach(btn=>{
+ btn.onclick=()=>{
+  const chosen=btn.dataset.setTheme;
+  applyAppearance(chosen,root.dataset.liquid==='true');
+  try{localStorage.setItem('cd-theme',chosen)}catch(e){}
+ };
+});
+
+$('liquid-toggle').onchange=(e)=>{
+ const on=e.target.checked;
+ applyAppearance(root.dataset.theme,on);
+ try{localStorage.setItem('cd-liquid',String(on))}catch(err){}
 };
-try{const t=localStorage.getItem('cd-theme');if(t)root.dataset.theme=t}catch(e){}
+
+// Toggle buka/tutup panel Tentang ChordSense
+const aboutBtn=$('about-btn');
+const aboutContent=$('about-content');
+if(aboutBtn&&aboutContent){
+ aboutBtn.onclick=()=>{
+  const expanded=aboutBtn.getAttribute('aria-expanded')==='true';
+  aboutBtn.setAttribute('aria-expanded',String(!expanded));
+  aboutContent.classList.toggle('hidden',expanded);
+ };
+}
+
+// Tombol cepat ganti Terang / Gelap di pojok kanan atas
+$('quick-theme').onclick=()=>{
+ const cur=root.dataset.theme||'iphone-light';
+ const isIphone=cur.startsWith('iphone');
+ const isDark=cur.endsWith('dark');
+ const next=isIphone?(isDark?'iphone-light':'iphone-dark'):(isDark?'light':'dark');
+ applyAppearance(next,root.dataset.liquid==='true');
+ try{localStorage.setItem('cd-theme',next)}catch(e){}
+};
 
 // ---- UI nada
 const chromaEl=$('chroma');
@@ -265,10 +610,11 @@ function rank(bass){
 }
 
 // ---- diagram jari
-function diagram(name){
- const sh=SHAPES[name.replace('♯','#')];
+function diagram(name,customShape,fingersStr){
+ const sh=customShape||SHAPES[name.replace('♯','#')];
  if(!sh)return '<div class="empty">Diagram untuk chord ini belum tersedia.</div>';
  const fr=[...sh].map(c=>c==='x'?-1:+c),pos=fr.filter(f=>f>0);
+ const fg=fingersStr?[...fingersStr]:null;
  const base=pos.length&&Math.max(...pos)>5?Math.min(...pos):1;
  const strings=['E','A','D','G','B','e'];
  let s='<svg viewBox="0 0 120 162" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Posisi jari '+name+'">';
@@ -284,16 +630,129 @@ function diagram(name){
   const x=20+i*16;
   if(f===-1)s+=`<path d="M${x-4} 14l8 8M${x+4} 14l-8 8" opacity=".7"/>`;
   else if(f===0)s+=`<circle cx="${x}" cy="18" r="4.5" opacity=".7"/>`;
-  else s+=`<circle cx="${x}" cy="30+(f-base)*20+10" r="6.5" fill="var(--clay)" stroke="none"/>`;
+  else{
+   const cy=30+(f-base)*20+10;
+   s+=`<circle cx="${x}" cy="${cy}" r="7.5" fill="var(--clay)" stroke="none"/>`;
+   if(fg&&fg[i]&&fg[i]!=='0'&&fg[i]!=='x'){
+    s+=`<text x="${x}" y="${cy+3.5}" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--on-clay)" stroke="none">${fg[i]}</text>`;
+   }
+  }
  });
  return s+'</svg>';
 }
+
+// ---- Sintesis Suara Petikan Gitar (Web Audio API) untuk panduan nada pemula
+let synthCtx=null;
+function playGuitarChord(shape,btnEl){
+ try{
+  if(!synthCtx)synthCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(synthCtx.state==='suspended')synthCtx.resume();
+  // Frekuensi senar terbuka standar E2, A2, D3, G3, B3, E4 (Hz)
+  const openFreqs=[82.41,110.00,146.83,196.00,246.94,329.63];
+  const now=synthCtx.currentTime;
+  let strumDelay=0;
+
+  if(btnEl){
+   btnEl.classList.add('playing');
+   setTimeout(()=>btnEl.classList.remove('playing'),950);
+  }
+
+  [...shape].forEach((ch,idx)=>{
+   if(ch==='x')return;
+   const fret=parseInt(ch,10);
+   const freq=openFreqs[idx]*Math.pow(2,fret/12);
+   const startTime=now+strumDelay;
+   strumDelay+=0.085; // Petik berurutan dari senar bas ke treble agar terdengar jelas per senar
+
+   // Gunakan kombinasi osilator segitiga + filter lowpass untuk karakter hangat petikan senar gitar
+   const osc=synthCtx.createOscillator();
+   const osc2=synthCtx.createOscillator();
+   const filter=synthCtx.createBiquadFilter();
+   const gain=synthCtx.createGain();
+
+   osc.type='triangle';
+   osc2.type='sawtooth';
+   osc.frequency.setValueAtTime(freq,startTime);
+   osc2.frequency.setValueAtTime(freq,startTime);
+
+   filter.type='lowpass';
+   filter.frequency.setValueAtTime(freq*6.5,startTime);
+   filter.frequency.exponentialRampToValueAtTime(freq*1.8,startTime+1.4);
+
+   gain.gain.setValueAtTime(0.0001,startTime);
+   gain.gain.linearRampToValueAtTime(0.14,startTime+0.02);
+   gain.gain.exponentialRampToValueAtTime(0.0008,startTime+1.8);
+
+   const osc2Gain=synthCtx.createGain();
+   osc2Gain.gain.value=0.22;
+
+   osc.connect(filter);
+   osc2.connect(osc2Gain);
+   osc2Gain.connect(filter);
+   filter.connect(gain);
+   gain.connect(synthCtx.destination);
+
+   osc.start(startTime);
+   osc2.start(startTime);
+   osc.stop(startTime+1.85);
+   osc2.stop(startTime+1.85);
+  });
+ }catch(e){}
+}
+
+// ---- Render Pustaka Kunci Gitar & Navigasi Tab
+function renderLibrary(cat='all'){
+ const grid=$('chord-library-grid');
+ const list=cat==='all'?LIBRARY_CHORDS:LIBRARY_CHORDS.filter(c=>c.cat===cat);
+ grid.innerHTML=list.map(c=>`
+  <article class="chord-card">
+   <div class="chord-card-top">
+    <span class="chord-title">${c.name}</span>
+    <span class="chord-type">${c.label}</span>
+   </div>
+   <div class="chord-diag">${diagram(c.name,c.shape,c.fingers)}</div>
+   <div class="chord-notes">Nada: <b>${c.notes}</b></div>
+   <button class="play-btn" type="button" data-shape="${c.shape}" aria-label="Bunyikan kunci ${c.name}">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    Bunyikan
+   </button>
+  </article>
+ `).join('');
+
+ grid.querySelectorAll('.play-btn').forEach(btn=>{
+  btn.onclick=()=>playGuitarChord(btn.dataset.shape,btn);
+ });
+}
+
+// Event tab navigasi utama
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const target=btn.dataset.tab;
+  $('view-detector').classList.toggle('hidden',target!=='detector');
+  $('view-library').classList.toggle('hidden',target!=='library');
+  $('view-settings').classList.toggle('hidden',target!=='settings');
+  if(target!=='detector'&&active)stop(); // Hentikan mic saat berpindah tab agar tidak menangkap suara speaker sendiri
+ };
+});
+
+// Event filter kategori di Pustaka Kunci
+document.querySelectorAll('#lib-filters .pill-btn').forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll('#lib-filters .pill-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLibrary(btn.dataset.cat);
+ };
+});
+renderLibrary();
 
 // ---- tampilan
 function setChord(c){
  const el=$('chord');el.textContent=c.name;el.classList.remove('idle');
  el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
- $('diagram').innerHTML=diagram(c.name);
+ const libMatch=LIBRARY_CHORDS.find(x=>x.name===c.name);
+ $('diagram').innerHTML=diagram(c.name,libMatch?.shape,libMatch?.fingers);
  history.unshift(c.name);history=history.slice(0,10);
  $('hist').innerHTML=history.map(h=>`<span class="chip">${h}</span>`).join('');
 }
