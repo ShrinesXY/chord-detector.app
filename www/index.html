@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,125 +6,152 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chord Detector</title>
 <style>
-:root{--bg:#F0EEE6;--card:#FAF9F5;--ink:#1F1E1D;--muted:#6F6D66;--line:#DDD9CC;--clay:#C6613F;--clay-soft:#F1DDD3;--on-clay:#fff;--sunk:#EBE8DD;color-scheme:light;
+:root{--bg:#F3F1EA;--card:#FCFBF8;--ink:#1D1C1A;--muted:#6B6860;--line:#E2DFD5;--clay:#C85A32;--clay-hover:#B54E28;--clay-soft:#F6E2DA;--on-clay:#FFF;--sunk:#EAE7DD;--shadow:0 8px 24px -8px rgba(29,28,26,.06);color-scheme:light;
 --serif:"Newsreader","Iowan Old Style",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1F1E1D;--card:#2A2927;--ink:#F3F1EA;--muted:#A8A59B;--line:#3E3C38;--clay:#E08A6B;--clay-soft:#43322B;--on-clay:#1F1E1D;--sunk:#232220;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1F1E1D;--card:#2A2927;--ink:#F3F1EA;--muted:#A8A59B;--line:#3E3C38;--clay:#E08A6B;--clay-soft:#43322B;--on-clay:#1F1E1D;--sunk:#232220;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181716;--card:#232220;--ink:#F4F2EC;--muted:#9E9B92;--line:#35332F;--clay:#E3825F;--clay-hover:#EC9373;--clay-soft:#3B2B25;--on-clay:#181716;--sunk:#1D1C1A;--shadow:0 8px 24px -8px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#181716;--card:#232220;--ink:#F4F2EC;--muted:#9E9B92;--line:#35332F;--clay:#E3825F;--clay-hover:#EC9373;--clay-soft:#3B2B25;--on-clay:#181716;--sunk:#1D1C1A;--shadow:0 8px 24px -8px rgba(0,0,0,.35);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
-.wrap{max-width:720px;margin:0 auto;padding:20px 18px 48px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.2px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1060px;margin:0 auto;padding:16px 20px 32px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.2px}
 .brand svg{color:var(--clay)}
-.icon-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
-.icon-btn:hover{border-color:var(--clay)}
+.head-sub{color:var(--muted);font-size:13px;display:none}
+@media(min-width:640px){.head-sub{display:block}}
+.icon-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .15s}
+.icon-btn:hover{border-color:var(--clay);transform:translateY(-1px)}
 :focus-visible{outline:2px solid var(--clay);outline-offset:2px}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,6vw,38px);line-height:1.15;margin:0 0 6px;letter-spacing:-.5px}
-.lead{color:var(--muted);margin:0 0 22px;max-width:46ch}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-.hero{text-align:center;padding:30px 18px 24px}
-.status{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.dashboard{display:grid;gap:16px;align-items:start}
+@media(min-width:860px){.dashboard{grid-template-columns:360px 1fr}}
+.side-col,.main-col{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow);transition:border-color .3s,box-shadow .3s}
+.hero{text-align:center;padding:24px 18px 22px;position:relative;overflow:hidden}
+.hero.live{border-color:var(--clay);box-shadow:0 12px 32px -10px var(--clay-soft)}
+.status-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--sunk);color:var(--muted);font-size:12px;font-weight:500}
+.live .status-pill{background:var(--clay-soft);color:var(--ink)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);opacity:.6}
 .live .dot{background:var(--clay);opacity:1;animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 6px transparent;box-shadow:0 0 0 5px var(--clay-soft)}}
-#chord{font-family:var(--serif);font-weight:400;font-size:clamp(84px,24vw,148px);line-height:1;letter-spacing:-3px;margin:14px 0 6px;color:var(--ink);transition:color .3s,opacity .3s}
-#chord.idle{color:var(--muted);opacity:.55}
-#chord.pop{animation:pop .35s ease-out}
-@keyframes pop{from{transform:translateY(6px);opacity:.3}to{transform:none;opacity:1}}
-#detail{color:var(--muted);min-height:24px}
-#alt{color:var(--muted);font-size:13px;min-height:20px;margin-top:2px}
-.conf{height:4px;max-width:260px;margin:14px auto 0;background:var(--sunk);border-radius:4px;overflow:hidden}
-#confbar{height:100%;width:0;background:var(--clay);border-radius:4px;transition:width .25s}
-.actions{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
-button.main{border:0;background:var(--clay);color:var(--on-clay);font:inherit;font-weight:600;padding:13px 26px;border-radius:999px;cursor:pointer;min-width:200px}
-button.main:hover{filter:brightness(1.06)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px var(--clay-soft)}}
+#chord{font-family:var(--serif);font-weight:500;font-size:clamp(72px,14vw,112px);line-height:1;letter-spacing:-3px;margin:14px 0 6px;color:var(--ink);transition:color .3s,opacity .3s}
+#chord.idle{color:var(--muted);opacity:.45}
+#chord.pop{animation:pop .32s cubic-bezier(.22,1,.36,1)}
+@keyframes pop{from{transform:scale(.94) translateY(6px);opacity:.3}to{transform:none;opacity:1}}
+#detail{color:var(--ink);font-weight:500;font-size:14px;min-height:20px}
+#alt{color:var(--muted);font-size:12px;min-height:18px;margin-top:2px}
+.conf-wrap{max-width:220px;margin:12px auto 0}
+.conf{height:4px;background:var(--sunk);border-radius:6px;overflow:hidden}
+#confbar{height:100%;width:0;background:var(--clay);border-radius:6px;transition:width .25s ease-out}
+.actions{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+button.main{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--clay);color:var(--on-clay);font:inherit;font-size:14px;font-weight:600;padding:11px 20px;border-radius:999px;cursor:pointer;flex:1;min-width:175px;transition:background .2s,transform .15s}
+button.main:hover{background:var(--clay-hover);transform:translateY(-1px)}
+button.main:active{transform:translateY(0)}
 button.main:disabled{opacity:.5;cursor:wait}
-button.ghost{border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;padding:13px 20px;border-radius:999px;cursor:pointer}
-button.ghost:hover{border-color:var(--clay)}
-.grid{display:grid;gap:14px;margin-top:14px}
-@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}}
-h2{font-family:var(--serif);font-weight:500;font-size:19px;margin:0 0 12px}
-.sub{color:var(--muted);font-size:13px}
-#diagram{display:grid;place-items:center;min-height:190px;color:var(--ink)}
-#diagram svg{width:150px;height:auto}
-.empty{color:var(--muted);font-size:14px;text-align:center;max-width:26ch}
-.chroma{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;height:130px;align-items:end}
-.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:11px;color:var(--muted)}
-.bar{width:100%;min-height:3px;height:3px;border-radius:5px;background:var(--line);transition:height .12s,background .2s}
+button.ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:500;padding:11px 16px;border-radius:999px;cursor:pointer;transition:border-color .2s,background .2s}
+button.ghost:hover{border-color:var(--clay);background:var(--sunk)}
+.sub-grid{display:grid;gap:16px}
+@media(min-width:580px){.sub-grid{grid-template-columns:1fr 1.2fr}}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+h2{font-family:var(--serif);font-weight:500;font-size:17px;margin:0}
+.badge{font-size:11px;color:var(--muted);background:var(--sunk);padding:2px 9px;border-radius:999px}
+.sub{color:var(--muted);font-size:12px}
+#diagram{display:grid;place-items:center;min-height:158px;background:var(--sunk);border-radius:14px;padding:10px;color:var(--ink)}
+#diagram svg{width:132px;height:auto}
+.empty{color:var(--muted);font-size:13px;text-align:center;max-width:22ch}
+.chroma{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;height:132px;align-items:end;background:var(--sunk);padding:12px 8px 8px;border-radius:14px}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;font-size:10px;color:var(--muted)}
+.bar{width:100%;min-height:4px;height:4px;border-radius:5px;background:var(--line);transition:height .12s,background .2s}
 .col.in .bar{background:var(--clay)}
-.col.in{color:var(--ink);font-weight:600}
-canvas{width:100%;height:84px;display:block;border-radius:10px;background:var(--sunk)}
+.col.in{color:var(--ink);font-weight:700}
+canvas{width:100%;height:64px;display:block;border-radius:12px;background:var(--sunk)}
 .meter{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:10px 0 6px}
-.lvl{height:6px;background:var(--sunk);border-radius:6px;overflow:hidden}
+.lvl-wrap{position:relative;height:7px;background:var(--sunk);border-radius:8px;overflow:hidden}
 #level{height:100%;width:0;background:var(--clay);transition:width .08s}
-.hist{display:flex;flex-wrap:wrap;gap:8px;min-height:38px}
-.chip{font-family:var(--serif);font-size:20px;padding:4px 14px;border-radius:999px;background:var(--sunk);border:1px solid var(--line)}
-.chip:first-child{background:var(--clay-soft);border-color:var(--clay)}
-.row{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:13px;color:var(--muted)}
-input[type=range]{flex:1;accent-color:var(--clay)}
-details{border-top:1px solid var(--line);padding:14px 0 0;margin-top:14px}
+#gate-mark{position:absolute;top:0;bottom:0;width:2.5px;background:var(--ink);opacity:.8;transition:left .1s}
+.row{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+input[type=range]{flex:1;accent-color:var(--clay);cursor:pointer}
+.hist{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;align-items:center}
+.chip{font-family:var(--serif);font-size:17px;font-weight:500;padding:3px 13px;border-radius:999px;background:var(--sunk);border:1px solid var(--line);transition:transform .15s}
+.chip:first-child{background:var(--clay-soft);border-color:var(--clay);color:var(--ink)}
+details{border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px}
 details:first-of-type{border-top:0;margin-top:0;padding-top:0}
-summary{cursor:pointer;font-family:var(--serif);font-size:18px;font-weight:500}
-ol{padding-left:20px;margin:12px 0 0;color:var(--muted)}
-li{margin:6px 0}
+summary{cursor:pointer;font-family:var(--serif);font-size:16px;font-weight:500;user-select:none}
+summary:hover{color:var(--clay)}
+ol{padding-left:18px;margin:8px 0 0;color:var(--muted);font-size:13px}
+li{margin:4px 0}
 li b{color:var(--ink)}
-.note{margin:12px 0 0;color:var(--muted);font-size:14px}
-.foot{margin:22px 4px 0;color:var(--muted);font-size:12px}
+.note{margin:8px 0 0;color:var(--muted);font-size:13px}
+.foot{margin:18px 4px 0;color:var(--muted);font-size:11px;text-align:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
- <div class="brand"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2 7.2 6.2-4-4 6.1 7.3 1.7-7.3 1.7 4 6.1-6.2-4-2 7.2-2-7.2-6.2 4 4-6.1L1.5 12.5l7.3-1.7-4-6.1 6.2 4z"/></svg>Chord Detector</div>
- <button class="icon-btn" id="theme" aria-label="Ganti tema terang atau gelap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+ <div style="display:flex;align-items:baseline;gap:14px">
+  <div class="brand"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2 7.2 6.2-4-4 6.1 7.3 1.7-7.3 1.7 4 6.1-6.2-4-2 7.2-2-7.2-6.2 4 4-6.1L1.5 12.5l7.3-1.7-4-6.1 6.2 4z"/></svg>Chord Detector</div>
+  <span class="head-sub">Dengarkan gitarmu, baca chord &amp; posisi jarinya langsung</span>
+ </div>
+ <button class="icon-btn" id="theme" aria-label="Ganti tema terang atau gelap" title="Ganti tema"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </header>
 
-<h1>Dengarkan gitarmu, baca chord-nya.</h1>
-<p class="lead">Genjreng satu chord di dekat HP atau laptop. Nama chord, nada penyusun, dan posisi jarinya muncul langsung.</p>
+<div class="dashboard">
+ <!-- Kolom Kiri: Hasil Deteksi Utama & Riwayat -->
+ <div class="side-col">
+  <section class="card hero" id="hero" aria-live="polite">
+   <div class="status-pill"><span class="dot"></span><span id="status">Mikrofon belum aktif</span></div>
+   <div id="chord" class="idle">—</div>
+   <div id="detail">Tekan tombol di bawah untuk mulai</div>
+   <div id="alt"></div>
+   <div class="conf-wrap" aria-hidden="true"><div class="conf"><div id="confbar"></div></div></div>
+   <div class="actions">
+    <button class="main" id="toggle">
+     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+     <span id="toggle-txt">Mulai mendengarkan</span>
+    </button>
+    <button class="ghost" id="reset">Reset</button>
+   </div>
+  </section>
 
-<section class="card hero" id="hero" aria-live="polite">
- <div class="status"><span class="dot"></span><span id="status">Mikrofon belum aktif</span></div>
- <div id="chord" class="idle">—</div>
- <div id="detail">Tekan tombol di bawah untuk mulai</div>
- <div id="alt"></div>
- <div class="conf" aria-hidden="true"><div id="confbar"></div></div>
- <div class="actions">
-  <button class="main" id="toggle">Mulai mendengarkan</button>
-  <button class="ghost" id="reset">Reset</button>
+  <section class="card">
+   <div class="card-head"><h2>Riwayat chord</h2><span class="badge">10 terakhir</span></div>
+   <div class="hist" id="hist"><span class="sub">Belum ada chord. Mulai genjreng.</span></div>
+  </section>
  </div>
-</section>
 
-<div class="grid">
- <section class="card"><h2>Posisi jari</h2><div id="diagram"><div class="empty">Diagram muncul saat chord terdeteksi.</div></div></section>
- <section class="card"><h2>Nada yang terdengar</h2>
-  <div class="chroma" id="chroma"></div>
-  <div class="sub" style="margin-top:12px">Batang oranye adalah nada penyusun chord.</div>
- </section>
- <section class="card span2"><h2>Suara masuk</h2>
-  <canvas id="spec" aria-label="Spektrum suara"></canvas>
-  <div class="meter"><span>Volume mikrofon</span><span id="db">-∞ dB</span></div>
-  <div class="lvl"><div id="level"></div></div>
-  <div class="row"><label for="sens">Sensitivitas</label><input type="range" id="sens" min="-65" max="-30" value="-52" step="1"><span id="sensv"></span></div>
- </section>
- <section class="card span2"><h2>Riwayat chord</h2>
-  <div class="hist" id="hist"><span class="sub">Belum ada chord. Mulai genjreng.</span></div>
- </section>
- <section class="card span2">
-  <details open><summary>Cara pakai</summary>
-   <ol>
-    <li>Tekan <b>Mulai mendengarkan</b>, lalu izinkan akses mikrofon.</li>
-    <li>Dekatkan gitar ke perangkat, sekitar 20–40 cm.</li>
-    <li>Tekan semua senar chord, lalu genjreng sekali dan biarkan berdenging.</li>
-    <li>Tahan sebentar. Hasil muncul setelah bacaan stabil.</li>
-   </ol>
-  </details>
-  <details><summary>Chord belum terbaca?</summary>
-   <p class="note">Genjreng lebih jelas dan biarkan semua senar berbunyi penuh. Jauhkan dari TV atau musik lain. Pastikan jari tidak menyentuh senar lain. Turunkan angka sensitivitas kalau ruangan agak bising, naikkan kalau suara terlalu pelan. Di HP, buka lewat Chrome atau Safari dan cek izin mikrofon.</p>
-  </details>
- </section>
+ <!-- Kolom Kanan: Diagram Jari, Nada Kromatik, Monitor Audio & Panduan -->
+ <div class="main-col">
+  <div class="sub-grid">
+   <section class="card">
+    <div class="card-head"><h2>Posisi jari</h2><span class="badge">E A D G B E</span></div>
+    <div id="diagram"><div class="empty">Diagram muncul saat chord terdeteksi.</div></div>
+   </section>
+   <section class="card">
+    <div class="card-head"><h2>Nada terdengar</h2><span class="badge">12 Kromatik</span></div>
+    <div class="chroma" id="chroma"></div>
+    <div class="sub" style="margin-top:8px">Batang oranye = nada penyusun chord.</div>
+   </section>
+  </div>
+
+  <section class="card">
+   <div class="card-head"><h2>Monitor suara &amp; kalibrasi</h2><span class="badge" id="db">-∞ dB</span></div>
+   <canvas id="spec" aria-label="Spektrum suara"></canvas>
+   <div class="meter"><span>Level mikrofon</span><span>Garis hitam = batas noise gate</span></div>
+   <div class="lvl-wrap"><div id="level"></div><div id="gate-mark"></div></div>
+   <div class="row"><label for="sens">Ambang suara (Noise Gate)</label><input type="range" id="sens" min="-60" max="-20" value="-42" step="1"><span id="sensv" style="min-width:44px;text-align:right;font-weight:600;color:var(--ink)"></span></div>
+  </section>
+
+  <section class="card">
+   <details><summary>Cara pakai &amp; tips deteksi akurat</summary>
+    <ol>
+     <li>Tekan <b>Mulai mendengarkan</b>, diam ~0.5 detik agar aplikasi mengukur kebisingan ruangan.</li>
+     <li>Dekatkan gitar 20–40 cm ke mikrofon, genjreng sekali dan biarkan senar berdenging.</li>
+     <li>Jika indikator volume masih menembus garis hitam saat diam, geser <b>Ambang suara</b> ke kanan.</li>
+    </ol>
+   </details>
+  </section>
+ </div>
 </div>
 <p class="foot">Hasil adalah perkiraan dari suara yang masuk. Gitar yang belum distem atau ruangan bising bisa membuat chord salah terbaca.</p>
 </div>
@@ -138,7 +166,6 @@ const TYPES=[
  {s:'6',iv:[0,4,7,9],l:'Mayor 6'},{s:'m6',iv:[0,3,7,9],l:'Minor 6'},
  {s:'add9',iv:[0,2,4,7],l:'Add9'},{s:'m7♭5',iv:[0,3,6,10],l:'Half-diminished'}
 ];
-// Fingering: 6 karakter dari senar 6 (E rendah) ke senar 1; x = tidak dimainkan
 const SHAPES={C:'x32010',D:'xx0232',E:'022100',G:'320003',A:'x02220',F:'133211',Am:'x02210',Dm:'xx0231',Em:'022000',Bm:'x24432',
  A7:'x02020',B7:'x21202',C7:'x32310',D7:'xx0212',E7:'020100',G7:'320001',Cmaj7:'x32000',Fmaj7:'xx3210',Am7:'x02010',Dm7:'xx0211',Em7:'022030',
  Asus2:'x02200',Asus4:'x02230',Dsus2:'xx0230',Dsus4:'xx0233',Esus4:'022200',E5:'022xxx',A5:'x022xx',D5:'xx023x',G5:'355xxx',C5:'x355xx'};
@@ -158,42 +185,79 @@ const chromaEl=$('chroma');
 NAMES.forEach((n,i)=>{chromaEl.insertAdjacentHTML('beforeend',`<div class="col" id="c${i}"><div class="bar" id="b${i}"></div><span>${n}</span></div>`)});
 
 // ---- state
-let ctx=null,stream=null,an=null,raf=null,active=false,fbuf,tbuf;
+let ctx=null,stream=null,an=null,hpFilter=null,raf=null,active=false,fbuf,tbuf;
 let sm=new Array(12).fill(0),cand='',candN=0,shown='',silentN=0,history=[];
-const sens=$('sens');
-const sensTxt=()=>{$('sensv').textContent=sens.value+' dB'};sens.oninput=sensTxt;sensTxt();
+let calibFrames=0,calibSum=0,noiseFloor=-50;
 
-function analyze(sr){
+const sens=$('sens');
+const updateGateUI=()=>{
+ $('sensv').textContent=sens.value+' dB';
+ // Posisikan garis indikator noise gate pada bar volume (-70 dB s/d -20 dB)
+ const pct=Math.max(0,Math.min(100,(+sens.value+70)/50*100));
+ $('gate-mark').style.left=pct+'%';
+};
+sens.oninput=updateGateUI;
+updateGateUI();
+
+// Analisis spektrum dengan filter harmonik & ambang batas energi minimum
+function analyze(sr,currentDb){
  const N=fbuf.length,bw=sr/2/N;
  let peak=-200;
  for(let i=0;i<N;i++)if(fbuf[i]>peak)peak=fbuf[i];
- const floor=Math.max(peak-38,-100);
+ 
+ // Abaikan puncak spektrum yang terlalu lemah (mencegah noise ruangan dinormalisasi)
+ const floor=Math.max(peak-26,-78);
  const raw=new Array(12).fill(0),bass=new Array(12).fill(0);
- const lo=Math.max(2,Math.floor(70/bw)),hi=Math.min(N-2,Math.ceil(1500/bw));
+ 
+ // Fokus pada rentang frekuensi gitar standar (80 Hz - 1200 Hz)
+ const lo=Math.max(2,Math.floor(80/bw)),hi=Math.min(N-2,Math.ceil(1200/bw));
+ let activePeaks=0;
+
  for(let i=lo;i<hi;i++){
   const b=fbuf[i];
   if(b<floor||b<=fbuf[i-1]||b<fbuf[i+1])continue;
+  // Pastikan puncak cukup menonjol dibanding tetangganya (prominence check)
+  const prom=b-Math.max(fbuf[i-2]||-120,fbuf[i+2]||-120);
+  if(prom<3.5)continue;
+
   const a=fbuf[i-1],c=fbuf[i+1],den=a-2*b+c;
   const p=den?0.5*(a-c)/den:0,f=(i+p)*bw;
   const midi=69+12*Math.log2(f/440),near=Math.round(midi);
-  if(Math.abs(midi-near)>0.42)continue;
-  const w=Math.sqrt(Math.pow(10,b/20))/(1+f/600),pc=((near%12)+12)%12;
-  raw[pc]+=w;if(f<230)bass[pc]+=w;
+  
+  // Perketat toleransi tuning (0.32 semitone) agar suara sumbang/noise acak ditolak
+  if(Math.abs(midi-near)>0.32)continue;
+  
+  const w=Math.sqrt(Math.pow(10,b/20))/(1+f/550),pc=((near%12)+12)%12;
+  raw[pc]+=w;
+  activePeaks++;
+  if(f<220)bass[pc]+=w;
  }
+
  const m=Math.max(...raw),mb=Math.max(...bass);
- for(let i=0;i<12;i++)sm[i]=sm[i]*0.68+(m>0?raw[i]/m:0)*0.32;
- return {bass:mb>0?bass.map(x=>x/mb):bass,bassMax:mb};
+ // Hitung berapa kelas nada (pitch class) yang benar-benar signifikan
+ const significantNotes=raw.filter(v=>m>0&&v>m*0.28).length;
+
+ // Sebuah chord minimal memiliki 2 nada harmonis berbeda (misal power chord)
+ if(activePeaks<2||significantNotes<2||m<0.015){
+  for(let i=0;i<12;i++)sm[i]*=0.75;
+  return {bass:new Array(12).fill(0),bassMax:0,valid:false};
+ }
+
+ for(let i=0;i<12;i++)sm[i]=sm[i]*0.65+(raw[i]/m)*0.35;
+ return {bass:mb>0?bass.map(x=>x/mb):bass,bassMax:mb,valid:true};
 }
+
 function rank(bass){
  const mx=Math.max(...sm)||1,ch=sm.map(x=>x/mx),bassPc=bass.bass.indexOf(1),out=[];
  for(let r=0;r<12;r++)for(const t of TYPES){
   const set=t.iv.map(x=>(r+x)%12);
   let ins=0,miss=0,outS=0,outN=0;
   for(let i=0;i<12;i++){
-   if(set.includes(i)){ins+=ch[i];if(ch[i]<0.2)miss++}else{outS+=ch[i];outN++}
+   if(set.includes(i)){ins+=ch[i];if(ch[i]<0.22)miss++}else{outS+=ch[i];outN++}
   }
-  let sc=ins/set.length-0.55*(outS/outN)-0.12*miss-(set.length>3?0.05*(set.length-3):0)-(set.length===2?0.06:0);
-  if(bass.bassMax>0&&bassPc===r)sc+=0.1;
+  // Penalti lebih tegas untuk nada sumbang di luar chord (0.72)
+  let sc=ins/set.length-0.72*(outS/outN)-0.15*miss-(set.length>3?0.05*(set.length-3):0)-(set.length===2?0.05:0);
+  if(bass.bassMax>0&&bassPc===r)sc+=0.11;
   out.push({r,t,sc,set,name:NAMES[r]+t.s});
  }
  out.sort((a,b)=>b.sc-a.sc);
@@ -206,17 +270,21 @@ function diagram(name){
  if(!sh)return '<div class="empty">Diagram untuk chord ini belum tersedia.</div>';
  const fr=[...sh].map(c=>c==='x'?-1:+c),pos=fr.filter(f=>f>0);
  const base=pos.length&&Math.max(...pos)>5?Math.min(...pos):1;
- let s='<svg viewBox="0 0 120 150" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Posisi jari '+name+'">';
- for(let i=0;i<6;i++)s+=`<line x1="${20+i*16}" y1="30" x2="${20+i*16}" y2="130"/>`;
- for(let j=0;j<=5;j++)s+=`<line x1="20" y1="${30+j*20}" x2="100" y2="${30+j*20}" stroke-width="${j===0&&base===1?4:1}" opacity="${j===0&&base===1?1:.45}"/>`;
- if(base>1)s+=`<text x="4" y="46" font-size="11" fill="currentColor" stroke="none">${base}</text>`;
+ const strings=['E','A','D','G','B','e'];
+ let s='<svg viewBox="0 0 120 162" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Posisi jari '+name+'">';
+ for(let i=0;i<6;i++){
+  s+=`<line x1="${20+i*16}" y1="30" x2="${20+i*16}" y2="130" opacity=".75"/>`;
+  s+=`<text x="${20+i*16}" y="148" font-size="10" text-anchor="middle" fill="currentColor" stroke="none" opacity=".6">${strings[i]}</text>`;
+ }
+ for(let j=0;j<=5;j++)s+=`<line x1="20" y1="${30+j*20}" x2="100" y2="${30+j*20}" stroke-width="${j===0&&base===1?4:1}" opacity="${j===0&&base===1?1:.4}"/>`;
+ if(base>1)s+=`<text x="4" y="46" font-size="11" font-weight="600" fill="currentColor" stroke="none">${base}</text>`;
  const mn=pos.length?Math.min(...pos):0,at=fr.map((f,i)=>f===mn?i:-1).filter(i=>i>=0);
  if(mn>0&&at.length>=2&&at[at.length-1]-at[0]>=3){const y=30+(mn-base)*20+10;s+=`<line x1="${20+at[0]*16}" y1="${y}" x2="${20+at[at.length-1]*16}" y2="${y}" stroke="var(--clay)" stroke-width="12" stroke-linecap="round"/>`}
  fr.forEach((f,i)=>{
   const x=20+i*16;
   if(f===-1)s+=`<path d="M${x-4} 14l8 8M${x+4} 14l-8 8" opacity=".7"/>`;
   else if(f===0)s+=`<circle cx="${x}" cy="18" r="4.5" opacity=".7"/>`;
-  else s+=`<circle cx="${x}" cy="${30+(f-base)*20+10}" r="6.5" fill="var(--clay)" stroke="none"/>`;
+  else s+=`<circle cx="${x}" cy="30+(f-base)*20+10" r="6.5" fill="var(--clay)" stroke="none"/>`;
  });
  return s+'</svg>';
 }
@@ -233,11 +301,11 @@ function paint(r){
  const top=r.top[0],set=top.set;
  for(let i=0;i<12;i++){
   $('b'+i).style.height=Math.max(3,r.ch[i]*100)+'%';
-  $('c'+i).classList.toggle('in',set.includes(i)&&r.ch[i]>0.15);
+  $('c'+i).classList.toggle('in',set.includes(i)&&r.ch[i]>0.18);
  }
- $('confbar').style.width=Math.round(Math.max(0,Math.min(1,top.sc*1.4))*100)+'%';
+ $('confbar').style.width=Math.round(Math.max(0,Math.min(1,top.sc*1.35))*100)+'%';
  const alts=r.top.filter(x=>x.name!==top.name).slice(0,2).map(x=>x.name);
- $('detail').textContent=top.t.l+' · '+Math.round(Math.max(0,Math.min(1,top.sc*1.4))*100)+'% cocok';
+ $('detail').textContent=top.t.l+' · '+Math.round(Math.max(0,Math.min(1,top.sc*1.35))*100)+'% cocok';
  $('alt').textContent=alts.length?'Kandidat lain: '+alts.join(', '):'';
 }
 function resetUI(){
@@ -257,20 +325,20 @@ function drawSpec(sr){
  if(cv.width!==w*dpr){cv.width=w*dpr;cv.height=h*dpr}
  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
  if(!fbuf)return;
- const bw=sr/2/fbuf.length,bars=64,fMin=70,fMax=1500;
+ const bw=sr/2/fbuf.length,bars=64,fMin=75,fMax=1400;
  g.fillStyle=getComputedStyle(root).getPropertyValue('--clay');
  for(let k=0;k<bars;k++){
   const f0=fMin*Math.pow(fMax/fMin,k/bars),f1=fMin*Math.pow(fMax/fMin,(k+1)/bars);
   let m=-140;
   for(let i=Math.floor(f0/bw);i<=Math.ceil(f1/bw);i++)if(fbuf[i]>m)m=fbuf[i];
-  const v=Math.max(0,Math.min(1,(m+100)/70)),bh=Math.max(2,v*(h-8));
+  const v=Math.max(0,Math.min(1,(m+95)/65)),bh=Math.max(2,v*(h-8));
   g.globalAlpha=.35+.65*v;
   g.fillRect(k*(w/bars)+1,h-bh-2,w/bars-2,bh);
  }
  g.globalAlpha=1;
 }
 
-// ---- loop
+// ---- loop utama
 function loop(){
  if(!active)return;
  an.getFloatFrequencyData(fbuf);an.getFloatTimeDomainData(tbuf);
@@ -279,52 +347,107 @@ function loop(){
  $('level').style.width=Math.max(0,Math.min(100,(db+70)/50*100))+'%';
  $('db').textContent=db>-90?Math.round(db)+' dB':'-∞ dB';
  drawSpec(ctx.sampleRate);
+
+ // Fase kalibrasi kebisingan ruangan (sekitar 25 frame / ~0.4 detik pertama)
+ if(calibFrames>0){
+  if(db>-90){calibSum+=db;calibFrames--}
+  if(calibFrames===0){
+   const avgNoise=calibSum/25;
+   // Setel ambang batas otomatis 9 dB di atas kebisingan ruangan (dalam rentang slider)
+   const autoGate=Math.round(Math.max(-58,Math.min(-24,avgNoise+9)));
+   sens.value=autoGate;
+   updateGateUI();
+   $('status').textContent='Mikrofon aktif, siap mendengarkan';
+   $('detail').textContent='Mendengarkan… genjreng sebuah chord';
+  }
+  raf=requestAnimationFrame(loop);
+  return;
+ }
+
  if(db>+sens.value){
   silentN=0;
-  const r=rank(analyze(ctx.sampleRate)),top=r.top[0];
-  if(top.sc>0.28){
-   paint(r);
-   if(top.name===cand)candN++;else{cand=top.name;candN=1}
-   if(candN>=8&&cand!==shown){shown=cand;setChord(top)}
-   else if(cand===shown)$('chord').classList.remove('idle');
-  }else $('detail').textContent='Suara terdengar, tapi belum jelas sebagai chord.';
+  const info=analyze(ctx.sampleRate,db);
+  if(info.valid){
+   const r=rank(info),top=r.top[0];
+   // Naikkan syarat skor kecocokan minimal agar suara bising tidak dianggap chord
+   if(top.sc>0.38){
+    paint(r);
+    if(top.name===cand)candN++;else{cand=top.name;candN=1}
+    if(candN>=10&&cand!==shown){shown=cand;setChord(top)}
+    else if(cand===shown)$('chord').classList.remove('idle');
+   }else{
+    candN=Math.max(0,candN-1);
+    $('detail').textContent='Nada belum harmonis, genjreng lebih jelas…';
+   }
+  }else{
+   candN=Math.max(0,candN-1);
+  }
  }else{
   silentN++;
-  for(let i=0;i<12;i++)sm[i]*=0.9;
-  if(silentN===45){$('chord').classList.add('idle');if(shown)$('detail').textContent='Menunggu genjrengan berikutnya';else $('detail').textContent='Mendengarkan… genjreng sebuah chord'}
+  candN=0;
+  for(let i=0;i<12;i++){
+   sm[i]*=0.85;
+   $('b'+i).style.height=Math.max(3,sm[i]*100)+'%';
+  }
+  if(silentN===35){
+   $('chord').classList.add('idle');
+   $('confbar').style.width='0';
+   $('detail').textContent=shown?'Menunggu genjrengan berikutnya':'Mendengarkan… genjreng sebuah chord';
+  }
  }
  raf=requestAnimationFrame(loop);
 }
+
 async function start(){
  const btn=$('toggle');
  try{
   btn.disabled=true;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Browser ini tidak mendukung mikrofon, atau halaman tidak dibuka lewat HTTPS.');
-  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  // Aktifkan noiseSuppression bawaan browser jika tersedia untuk meredam dengung kipas/AC
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:false}});
   ctx=new (window.AudioContext||window.webkitAudioContext)();
   await ctx.resume();
-  an=ctx.createAnalyser();an.fftSize=16384;an.smoothingTimeConstant=0.6;
-  ctx.createMediaStreamSource(stream).connect(an);
-  fbuf=new Float32Array(an.frequencyBinCount);tbuf=new Float32Array(an.fftSize);
+
+  // Filter High-Pass 75 Hz untuk membuang dengung listrik, angin, dan getaran meja
+  hpFilter=ctx.createBiquadFilter();
+  hpFilter.type='highpass';
+  hpFilter.frequency.value=75;
+
+  an=ctx.createAnalyser();
+  an.fftSize=16384;
+  an.smoothingTimeConstant=0.65;
+
+  const src=ctx.createMediaStreamSource(stream);
+  src.connect(hpFilter);
+  hpFilter.connect(an);
+
+  fbuf=new Float32Array(an.frequencyBinCount);
+  tbuf=new Float32Array(an.fftSize);
+  
+  // Mulai kalibrasi kebisingan ruangan selama 25 frame
+  calibFrames=25;
+  calibSum=0;
   active=true;
+
   $('hero').classList.add('live');
-  $('status').textContent='Mikrofon aktif, sedang mendengarkan';
-  $('detail').textContent='Mendengarkan… genjreng sebuah chord';
-  btn.textContent='Berhenti';
+  $('status').textContent='Mengukur kebisingan ruangan…';
+  $('detail').textContent='Harap diam sebentar (~0.5 detik)';
+  $('toggle-txt').textContent='Berhenti';
   loop();
  }catch(err){
   $('status').textContent=err.name==='NotAllowedError'?'Izin mikrofon ditolak. Aktifkan lewat pengaturan situs, lalu coba lagi.':'Mikrofon gagal dibuka: '+err.message;
  }
  btn.disabled=false;
 }
+
 function stop(){
  active=false;cancelAnimationFrame(raf);
  if(stream)stream.getTracks().forEach(t=>t.stop());
  if(ctx)ctx.close();
- stream=ctx=an=null;
+ stream=ctx=an=hpFilter=null;
  $('hero').classList.remove('live');$('chord').classList.add('idle');
  $('status').textContent='Mikrofon belum aktif';
- $('toggle').textContent='Mulai mendengarkan';
+ $('toggle-txt').textContent='Mulai mendengarkan';
  $('detail').textContent=shown?'Dihentikan. Chord terakhir ditampilkan.':'Tekan tombol di bawah untuk mulai';
  $('level').style.width='0';$('db').textContent='-∞ dB';
  g.clearRect(0,0,cv.width,cv.height);
@@ -334,3 +457,4 @@ $('reset').onclick=resetUI;
 </script>
 </body>
 </html>
+```
